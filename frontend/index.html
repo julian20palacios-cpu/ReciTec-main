@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recitec</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+    <header>
+      <h1>ReciTec</h1>
+      <p>Ingresá los datos de tu dispositivo y la IA te va a decir cuál es el mejor destino para tus residuos electrónicos (RAEE).</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="titulo-formulario">
+        <h2 id="titulo-formulario">Datos del dispositivo</h2>
+
+        <form id="formulario-recitec" novalidate>
+
+          <!-- Campo 1: Tipo de dispositivo -->
+          <div>
+            <label for="tipo-dispositivo">Tipo de dispositivo <span aria-hidden="true">*</span></label>
+            <select id="tipo-dispositivo" name="tipo-dispositivo" required>
+              <option value="" disabled selected>Seleccioná una opción</option>
+              <option value="celular">Celular / Smartphone</option>
+              <option value="notebook">Notebook / Laptop</option>
+              <option value="pc-escritorio">PC de escritorio</option>
+              <option value="monitor">Monitor</option>
+              <option value="periferico">Periférico (teclado, mouse, auriculares, etc.)</option>
+            </select>
+          </div>
+
+          <!-- Campo 2: Marca y Modelo -->
+          <div>
+            <label for="marca-modelo">Marca y modelo <span aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="marca-modelo"
+              name="marca-modelo"
+              placeholder="Ej: Samsung Galaxy A54"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <!-- Campo 3: Antigüedad -->
+          <div>
+            <label for="antiguedad">Antigüedad del equipo (en años) <span aria-hidden="true">*</span></label>
+            <input
+              type="number"
+              id="antiguedad"
+              name="antiguedad"
+              min="0"
+              max="50"
+              step="1"
+              placeholder="Ej: 3"
+              required
+            />
+          </div>
+
+          <!-- Campo 4: Estado del equipo (radio buttons) -->
+          <fieldset>
+            <legend>Estado del equipo <span aria-hidden="true">*</span></legend>
+
+            <div>
+              <input
+                type="radio"
+                id="estado-funciona"
+                name="estado-equipo"
+                value="funciona-perfecto"
+                required
+              />
+              <label for="estado-funciona">Funciona perfecto</label>
+            </div>
+
+            <div>
+              <input
+                type="radio"
+                id="estado-fallas"
+                name="estado-equipo"
+                value="enciende-con-fallas"
+              />
+              <label for="estado-fallas">Enciende con fallas</label>
+            </div>
+
+            <div>
+              <input
+                type="radio"
+                id="estado-roto"
+                name="estado-equipo"
+                value="no-enciende-roto"
+              />
+              <label for="estado-roto">No enciende / Roto</label>
+            </div>
+          </fieldset>
+
+          <!-- Campo 5: Detalles del problema -->
+          <div>
+            <label for="detalles-problema">Detalles del problema o daños físicos</label>
+            <textarea
+              id="detalles-problema"
+              name="detalles-problema"
+              rows="5"
+              placeholder="Describí cualquier daño visible, problema de funcionamiento o historial de reparaciones..."
+            ></textarea>
+          </div>
+
+          <!-- Botón de envío -->
+          <div>
+            <button type="submit">Analizar con IA</button>
+          </div>
+
+          <p id="mensaje-error" role="alert" aria-live="assertive" hidden></p>
+
+        </form>
+      </section>
+
+      <!-- Bloque de respuesta de la IA (oculto hasta recibir respuesta) -->
+      <section aria-labelledby="titulo-resultado" aria-live="polite">
+        <div id="resultado-ia" style="display: none;">
+          <h2 id="titulo-resultado">Resultado del análisis</h2>
+
+          <article>
+            <h3>Recomendación</h3>
+            <p><span id="res-recomendacion"></span></p>
+          </article>
+
+          <article>
+            <h3>Impacto ambiental estimado</h3>
+            <p><span id="res-impacto"></span></p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>ReciTec &copy; 2025 — Promoviendo el reciclaje responsable de electrónicos.</p>
+    </footer>
+
+  </body>
+  <script src="js/app.js"></script>
+</html>
